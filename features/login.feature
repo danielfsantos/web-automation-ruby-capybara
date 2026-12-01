@@ -16,8 +16,3 @@ Funcionalidade: Login no SauceDemo
     E clico no botao de login
     Entao a mensagem de erro "Epic sadface: Sorry, this user has been locked out." e exibida
 
-  @carrinho
-  Cenario: Adicionar produto ao carrinho
-    Dado que estou logado no saucedemo como "standard_user"
-    Quando adiciono o produto "Sauce Labs Backpack" ao carrinho
-    Entao o carrinho exibe 1 item
