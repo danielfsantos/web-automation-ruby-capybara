@@ -2,6 +2,7 @@ require 'capybara'
 require 'capybara/cucumber'
 require 'capybara/rspec'
 require 'selenium-webdriver'
+require 'capybara/selenium/driver'
 require 'site_prism'
 
 RSpec.configure do |config|
@@ -27,3 +28,27 @@ end
 
 Capybara.default_driver = :selenium
 Capybara.default_max_wait_time = 15
+
+# Capybara 3.40 limpa o estado do Chrome com Storage.clearDataForOrigin(origin: '*'),
+# que o Chrome 158+ rejeita. Nesse caso, limpa cookies e storage da origem atual.
+module ChromeResetCompat
+  def reset!
+    return super unless @browser
+
+    origin = begin
+      uri = URI.parse(current_url)
+      "#{uri.scheme}://#{uri.host}#{":#{uri.port}" unless uri.port == uri.default_port}" if uri.is_a?(URI::HTTP)
+    rescue StandardError
+      nil
+    end
+
+    begin
+      super
+    rescue Selenium::WebDriver::Error::InvalidArgumentError
+      execute_cdp('Network.clearBrowserCookies')
+      execute_cdp('Storage.clearDataForOrigin', origin: origin, storageTypes: 'cookies,local_storage') if origin
+    end
+  end
+end
+
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeResetCompat)
