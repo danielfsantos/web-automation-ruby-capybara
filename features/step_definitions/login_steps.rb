@@ -30,12 +30,3 @@ Dado(/^que estou logado no saucedemo como "([^"]*)"$/) do |usuario|
   login_page.password_field.set('secret_sauce')
   login_page.login_button.click
 end
-
-Quando(/^adiciono o produto "([^"]*)" ao carrinho$/) do |nome_produto|
-  inventory_page.add_product_to_cart(nome_produto)
-end
-
-Então(/^o carrinho exibe (\d+) item$/) do |quantidade|
-  expect(inventory_page).to have_cart_badge
-  expect(inventory_page.cart_badge.text).to eq(quantidade)
-end

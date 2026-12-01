@@ -16,12 +16,15 @@ Pry — debug interativo
 ```
 .
 ├── features/
-│   ├── login.feature                    # Cenários em Gherkin (login e carrinho)
+│   ├── login.feature                    # Cenários em Gherkin de login
+│   ├── carrinho.feature                 # Cenários em Gherkin do carrinho
 │   ├── pages/
 │   │   ├── login_page.rb                # Page Object da tela de login
-│   │   └── inventory_page.rb            # Page Object da tela de produtos
+│   │   ├── inventory_page.rb            # Page Object da tela de produtos
+│   │   └── cart_page.rb                 # Page Object da tela do carrinho
 │   ├── step_definitions/
-│   │   └── login_steps.rb               # Implementação dos steps em Ruby
+│   │   ├── login_steps.rb               # Steps de login
+│   │   └── carrinho_steps.rb            # Steps do carrinho
 │   └── support/
 │       ├── env.rb                       # Configuração do Capybara/Selenium
 │       ├── hooks.rb                     # Hooks Before/AfterStep (evidências em print)
@@ -67,7 +70,12 @@ HEADLESS=true bundle exec cucumber
 Tag	Cenário
 @login @smoke	Login com credenciais válidas
 @login @negativo	Login com usuário bloqueado (locked_out_user)
-@carrinho	Adicionar produto ao carrinho de compras
+@carrinho @smoke	Adicionar produto ao carrinho
+@carrinho	Adicionar vários produtos ao carrinho
+@carrinho	Remover produto do carrinho na página de produtos
+@carrinho	Visualizar produtos adicionados no carrinho
+@carrinho	Remover produto na página do carrinho
+@carrinho	Continuar comprando a partir do carrinho
 📸 Evidências de execução
 
 A cada passo do teste, um screenshot é automaticamente salvo na pasta:
